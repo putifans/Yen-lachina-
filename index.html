@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PutiFans - Videos.html</title>
+    <style>
+        body { background-color: #111; color: white; font-family: sans-serif; margin: 0; }
+        
+        #video-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .video-card {
+            width: 100%;
+            max-width: 400px;
+            background: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card-content {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 9 / 16; 
+            background: black;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="video-container"></div>
+
+    <script>
+        // LISTA DE VÍDEOS ACTUALIZADA
+        const videos = [
+            { url: "https://qu.ax/hllt0.mp4" },
+        ];
+
+        const container = document.getElementById('video-container');
+
+        const options = {
+            root: null,
+            threshold: 0.6 
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(error => console.log("Auto-play bloqueado"));
+                } else {
+                    video.pause();
+                }
+            });
+        }, options);
+
+        videos.forEach(vid => {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+
+            card.innerHTML = `
+                <video src="${vid.url}" controls loop muted playsinline></video>
+                <div class="video-card-content">
+                    <a href="${vid.url}" class="download-btn" download target="_blank">Descargar</a>
+                </div>
+            `;
+
+            const videoElement = card.querySelector('video');
+            container.appendChild(card);
+            observer.observe(videoElement);
+        });
+    </script>
+
+    <script>(function(s){s.dataset.zone='10273232',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+</body>
+</html>
